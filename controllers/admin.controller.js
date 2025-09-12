@@ -60,6 +60,7 @@ export const getAllReviews = async (req, res, next) => {
   }
 };
 
+
 // // Admin Fetch All Rides
 // export const getAllRides = async (req, res, next) => {
 //   try {
@@ -69,4 +70,13 @@ export const getAllReviews = async (req, res, next) => {
 //     next(err);
 //   }
 // };
-// Admin Update User Role
+
+//Admin Logout
+export const logoutAdmin = async (req, res, next) => {
+  try {
+    
+    res.status(200).json({ message: "Admin logged out successfully" });
+  } catch (err) {
+    next(err);
+  }
+};
