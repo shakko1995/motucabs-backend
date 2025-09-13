@@ -5,6 +5,8 @@ import reviewRoutes from "./reviewRoutes.js";
 import adminRoutes from "./admin.routes.js";
 import rideRoutes from "./rideRoutes.js";
 import locationRoutes from "./location.routes.js";
+import videoRoutes from "./videoRoutes.js";
+import cityRoutes from "./cityRoutes.js";
 
 
 const router = express.Router();
@@ -15,5 +17,7 @@ router.use("/reviews", reviewRoutes);
 router.use("/admin", adminRoutes);
 router.use("/api/rides", rideRoutes);
 router.use("/locations", locationRoutes);
+router.use("/videos", videoRoutes);
+router.use("/cities", cityRoutes);
 
 export default router;
