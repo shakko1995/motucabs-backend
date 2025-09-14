@@ -55,3 +55,27 @@ export const addLocation = async (req, res) => {
     res.status(500).json({ message: "Failed to add location", error: err.message });
   }
 };
+
+
+//Search Airport
+export const searchAirports = async (req, res, next) => {
+  try {
+    const { query } = req.query;
+    if (!query || query.length < 2) return res.json([]);
+
+    const airports = await Location.find({
+      type: "airport",
+      $or: [
+        { address: { $regex: query, $options: "i" } },
+        { city: { $regex: query, $options: "i" } },
+        { code: { $regex: query, $options: "i" } }
+      ]
+    }).limit(10);
+
+    res.json(airports);
+  } catch (err) {
+    console.error("Airport Search Error:", err.message);
+    next(err);
+  }
+};
+

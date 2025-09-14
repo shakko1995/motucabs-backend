@@ -7,7 +7,9 @@ const locationSchema = new mongoose.Schema(
         required: true 
     },
     lat: Number,
-    lng: Number
+    lng: Number,
+
+    type: { type: String, enum: ["city", "airport", "station"], default: "city" }
   },
   { timestamps: true }
 );

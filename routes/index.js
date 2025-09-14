@@ -7,6 +7,7 @@ import rideRoutes from "./rideRoutes.js";
 import locationRoutes from "./location.routes.js";
 import videoRoutes from "./videoRoutes.js";
 import cityRoutes from "./cityRoutes.js";
+import searchHistoryRoutes from "./searchHistory.routes.js";
 
 
 const router = express.Router();
@@ -19,5 +20,6 @@ router.use("/api/rides", rideRoutes);
 router.use("/locations", locationRoutes);
 router.use("/videos", videoRoutes);
 router.use("/cities", cityRoutes);
+router.use("/search-history", searchHistoryRoutes);
 
 export default router;

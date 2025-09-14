@@ -49,10 +49,64 @@ export const sendOtp = async (req, res, next) => {
   }
 };
 
-// VERIFY OTP (LOGIN)
+// // VERIFY OTP (LOGIN)
+// export const verifyOtp = async (req, res, next) => {
+//   try {
+//     let {name, phone, otp } = req.body;
+
+//     // Normalize phone: always store in +91XXXXXXXXXX format
+//     if (!phone.startsWith("+")) {
+//       phone = `+91${phone}`;
+//     }
+
+//     // Find latest OTP for this phone
+//     const record = await Otp.findOne({ phone }).sort({ createdAt: -1 });
+
+//     if (!record) {
+//       return res.status(404).json({ message: "OTP not found" });
+//     }
+
+//     // Check expiry
+//     if (record.expiresAt < new Date()) {
+//       return res.status(400).json({ message: "OTP expired" });
+//     }
+
+//     // Check OTP match
+//     if (record.otp !== otp) {
+//       return res.status(400).json({ message: "Invalid OTP" });
+//     }
+
+//     // Find user
+//     const user = await User.findOne({ phone });
+//     if (!user) {
+//       return res.status(404).json({ message: "User not found" });
+//     }
+
+//     // Delete used OTP (optional but recommended)
+//     await Otp.deleteMany({ phone });
+
+//     // Generate token
+//     const token = generateToken({ id: user._id });
+
+//     res.json({
+//       message: "Login successful",
+//       token,
+//       user: {
+//         id: user._id,
+//         name: user.name,
+//         email: user.email,
+//         phone: user.phone,
+//       },
+//     });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
+
+// VERIFY OTP (LOGIN / SIGNUP)
 export const verifyOtp = async (req, res, next) => {
   try {
-    let { phone, otp } = req.body;
+    let { name, phone, otp } = req.body;
 
     // Normalize phone: always store in +91XXXXXXXXXX format
     if (!phone.startsWith("+")) {
@@ -76,10 +130,14 @@ export const verifyOtp = async (req, res, next) => {
       return res.status(400).json({ message: "Invalid OTP" });
     }
 
-    // Find user
-    const user = await User.findOne({ phone });
+    // Find or create user
+    let user = await User.findOne({ phone });
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      // If user does not exist, create new one using the name from request
+      if (!name) {
+        return res.status(400).json({ message: "Name is required for new users" });
+      }
+      user = await User.create({ name, phone });
     }
 
     // Delete used OTP (optional but recommended)
@@ -94,7 +152,7 @@ export const verifyOtp = async (req, res, next) => {
       user: {
         id: user._id,
         name: user.name,
-        email: user.email,
+        email: user.email || "",
         phone: user.phone,
       },
     });
@@ -102,3 +160,13 @@ export const verifyOtp = async (req, res, next) => {
     next(error);
   }
 };
+
+//Logout
+export const logout = async (req, res, next) => {
+  try {
+    res.clearCookie("token");
+    res.json({ message: "Logout successful" });
+  } catch (error) {
+    next(error);
+  }
+}
