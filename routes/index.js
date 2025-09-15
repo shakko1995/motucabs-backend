@@ -8,6 +8,9 @@ import locationRoutes from "./location.routes.js";
 import videoRoutes from "./videoRoutes.js";
 import cityRoutes from "./cityRoutes.js";
 import searchHistoryRoutes from "./searchHistory.routes.js";
+import rentalPackageRoutes from "./rentalPackage.routes.js";
+import outstationPackageRoutes from "./outstationPackage.routes.js";
+import airportPackageRoutes from "./airportPackage.routes.js";
 
 
 const router = express.Router();
@@ -21,5 +24,8 @@ router.use("/locations", locationRoutes);
 router.use("/videos", videoRoutes);
 router.use("/cities", cityRoutes);
 router.use("/search-history", searchHistoryRoutes);
+router.use("/rental-packages", rentalPackageRoutes);
+router.use("/outstation-packages", outstationPackageRoutes);
+router.use("/airport-packages", airportPackageRoutes);
 
 export default router;
