@@ -21,4 +21,3 @@ export const adminAuth = async (req, res, next) => {
 };
 
 
-// New middleware for user authentication

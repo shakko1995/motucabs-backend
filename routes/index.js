@@ -11,6 +11,7 @@ import searchHistoryRoutes from "./searchHistory.routes.js";
 import rentalPackageRoutes from "./rentalPackage.routes.js";
 import outstationPackageRoutes from "./outstationPackage.routes.js";
 import airportPackageRoutes from "./airportPackage.routes.js";
+import outstationRoundTripRoutes from "./outstationRoundTrip.routes.js";
 
 
 const router = express.Router();
@@ -27,5 +28,6 @@ router.use("/search-history", searchHistoryRoutes);
 router.use("/rental-packages", rentalPackageRoutes);
 router.use("/outstation-packages", outstationPackageRoutes);
 router.use("/airport-packages", airportPackageRoutes);
+router.use("/outstation-roundtrip", outstationRoundTripRoutes);
 
 export default router;

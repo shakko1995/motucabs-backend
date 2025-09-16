@@ -23,7 +23,7 @@ connectDB();
 
 // default route
 app.get("/", (req, res) => {
-  res.send("Welcome to GozoCab API");
+  res.send("Welcome to MotuCab API");
 })
 
 app.listen(process.env.PORT, () => {
