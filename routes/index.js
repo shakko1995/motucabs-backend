@@ -12,6 +12,7 @@ import rentalPackageRoutes from "./rentalPackage.routes.js";
 import outstationPackageRoutes from "./outstationPackage.routes.js";
 import airportPackageRoutes from "./airportPackage.routes.js";
 import outstationRoundTripRoutes from "./outstationRoundTrip.routes.js";
+import bookingRoutes from './booking.routes.js';
 
 
 const router = express.Router();
@@ -29,5 +30,6 @@ router.use("/rental-packages", rentalPackageRoutes);
 router.use("/outstation-packages", outstationPackageRoutes);
 router.use("/airport-packages", airportPackageRoutes);
 router.use("/outstation-roundtrip", outstationRoundTripRoutes);
+router.use("/api/bookings", bookingRoutes);
 
 export default router;

@@ -1,3 +1,4 @@
+// controllers/outstationRoundTrip.controller.js
 import OutstationRoundTrip from "../models/outstationRoundTrip.model.js";
 
 // ✅ Create Package (Admin Only)
@@ -10,10 +11,10 @@ export const createOutstationRoundTrip = async (req, res) => {
   }
 };
 
-// ✅ Get Packages (Filtered by car/state/days)
+// ✅ Get Packages (Filtered by car/state/fuelType/days)
 export const getOutstationPackages = async (req, res) => {
   try {
-    const { car, state, pickupDate, dropDate } = req.query;
+    const { car, state, fuelType, pickupDate, dropDate, seater, ac } = req.query;
 
     let noOfDays = null;
     if (pickupDate && dropDate) {
@@ -25,12 +26,15 @@ export const getOutstationPackages = async (req, res) => {
       }
 
       const diffTime = Math.abs(end - start);
-      noOfDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // ✅ inclusive count
+      noOfDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
     }
 
     const filter = {};
     if (car) filter.car = car;
     if (state) filter.state = state;
+    if (fuelType) filter.fuelType = fuelType;
+    if (seater) filter.seater = Number(seater);
+    if (ac !== undefined) filter.ac = ac === "true";
     if (noOfDays) filter.noOfDays = noOfDays;
 
     const packages = await OutstationRoundTrip.find(filter);
@@ -45,7 +49,7 @@ export const getOutstationPackages = async (req, res) => {
   }
 };
 
-// ✅ Admin - Update Package
+// ✅ Update Package (Admin)
 export const updateOutstationPackage = async (req, res) => {
   try {
     const packageData = await OutstationRoundTrip.findByIdAndUpdate(
@@ -64,7 +68,7 @@ export const updateOutstationPackage = async (req, res) => {
   }
 };
 
-// ✅ Admin - Delete Package
+// ✅ Delete Package (Admin)
 export const deleteOutstationPackage = async (req, res) => {
   try {
     const deleted = await OutstationRoundTrip.findByIdAndDelete(req.params.id);
