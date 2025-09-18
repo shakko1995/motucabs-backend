@@ -21,6 +21,11 @@ const outstationPackageSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+     paymentOptions: {
+        type: String,
+        enum: ['Both', 'AdvanceOnly', 'FullOnly'],
+        default: 'Both' 
+    },
     advanceAmount: {
         type: Number,
         required: true

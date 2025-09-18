@@ -30,6 +30,11 @@ const airportPackageSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  paymentOptions: {
+        type: String,
+        enum: ['Both', 'AdvanceOnly', 'FullOnly'],
+        default: 'Both' 
+    },
   waitingTimeCharge: {
     type: Number,
 

@@ -36,6 +36,11 @@ const outstationRoundTripSchema = new mongoose.Schema(
       enum: ["Petrol", "Diesel", "CNG"],
       required: true,
     },
+     paymentOptions: {
+        type: String,
+        enum: ['Both', 'AdvanceOnly', 'FullOnly'],
+        default: 'Both'
+    },
     advanceAmount: {
       type: Number,
       required: true,
