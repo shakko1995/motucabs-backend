@@ -1,5 +1,7 @@
 import Business from "../models/business.model.js";
 
+
+// Create Business
 export const createBusiness = async (req, res, next) => {
   try {
     const { companyName, firstName, lastName, email, phone, state, city } = req.body;
@@ -28,6 +30,8 @@ export const createBusiness = async (req, res, next) => {
   }
 };
 
+
+// Get Business
 export const getBusinesses = async (req, res, next) => {
   try {
     const businesses = await Business.find();
