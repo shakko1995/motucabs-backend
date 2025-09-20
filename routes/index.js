@@ -13,12 +13,15 @@ import outstationPackageRoutes from "./outstationPackage.routes.js";
 import airportPackageRoutes from "./airportPackage.routes.js";
 import outstationRoundTripRoutes from "./outstationRoundTrip.routes.js";
 import bookingRoutes from './booking.routes.js';
+import driverRoutes from './driver.routes.js';
+import travelAgentRoutes from './travelAgent.routes.js';
+import internationalPartnerRoutes from './internationalPartner.routes.js';
 
 
 const router = express.Router();
 
 router.use("/auth", authRoutes);
-router.use("/business", businessRoutes);
+
 router.use("/reviews", reviewRoutes);
 router.use("/admin", adminRoutes);
 router.use("/api/rides", rideRoutes);
@@ -31,5 +34,13 @@ router.use("/outstation-packages", outstationPackageRoutes);
 router.use("/airport-packages", airportPackageRoutes);
 router.use("/outstation-roundtrip", outstationRoundTripRoutes);
 router.use("/api/bookings", bookingRoutes);
+
+
+// Form Sections
+router.use("/business", businessRoutes);
+router.use("/drivers", driverRoutes); 
+router.use("/travel-agents", travelAgentRoutes);
+router.use("/international-partners", internationalPartnerRoutes);
+
 
 export default router;
