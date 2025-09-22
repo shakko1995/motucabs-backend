@@ -16,6 +16,7 @@ import bookingRoutes from './booking.routes.js';
 import driverRoutes from './driver.routes.js';
 import travelAgentRoutes from './travelAgent.routes.js';
 import internationalPartnerRoutes from './internationalPartner.routes.js';
+import adminPageRoutes from "./adminPage.routes.js";
 
 
 const router = express.Router();
@@ -33,7 +34,8 @@ router.use("/rental-packages", rentalPackageRoutes);
 router.use("/outstation-packages", outstationPackageRoutes);
 router.use("/airport-packages", airportPackageRoutes);
 router.use("/outstation-roundtrip", outstationRoundTripRoutes);
-router.use("/api/bookings", bookingRoutes);
+router.use("/bookings", bookingRoutes);
+router.use("/pages", adminPageRoutes);
 
 
 // Form Sections
