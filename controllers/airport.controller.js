@@ -1,0 +1,95 @@
+// import Airport from "../models/airport.model.js";
+
+// /**
+//  * @desc Get all airports
+//  * @route GET /api/airports
+//  * @access Public
+//  */
+// export const getAirports = async (req, res, next) => {
+//   try {
+//     const airports = await Airport.find().sort({ name: 1 }); // Alphabetical order
+//     res.status(200).json({ success: true, airports });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
+
+// /**
+//  * @desc Get single airport by slug
+//  * @route GET /api/airports/:slug
+//  * @access Public
+//  */
+// export const getAirportBySlug = async (req, res, next) => {
+//   try {
+//     const airport = await Airport.findOne({ slug: req.params.slug });
+
+//     if (!airport) {
+//       return res.status(404).json({ success: false, message: "Airport not found" });
+//     }
+
+//     res.status(200).json({ success: true, airport });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
+
+
+
+// controllers/airportController.js
+
+
+import Airport from "../models/airport.model.js";
+
+// ✅ Get all airports
+export const getAirports = async (req, res) => {
+  try {
+    const airports = await Airport.find({}, "name slug code"); // sirf basic info bheje list ke liye
+    res.status(200).json(airports);
+  } catch (error) {
+    console.error("Error fetching airports:", error);
+    res.status(500).json({ message: "Failed to fetch airports" });
+  }
+};
+
+// ✅ Get airport by slug (for detail page)
+export const getAirportBySlug = async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const airport = await Airport.findOne({ slug });
+
+    if (!airport) {
+      return res.status(404).json({ message: "Airport not found" });
+    }
+
+    // Agar kuch fields missing hain, unko default value de do
+    const safeAirport = {
+      _id: airport._id,
+      name: airport.name,
+      code: airport.code,
+      slug: airport.slug,
+      description:
+        airport.description ||
+        "Detailed description not available for this airport.",
+      transfers: airport.transfers || [],
+      whyBook:
+        airport.whyBook?.length > 0
+          ? airport.whyBook
+          : [
+              "Excellent reputation",
+              "No credit card fees",
+              "Tolls included",
+              "Free cancellation",
+              "Professional drivers",
+              "Hassle-free booking",
+            ],
+      extraInfo:
+        airport.extraInfo ||
+        "Our drivers track your flight and will wait at the airport. Please share your flight details with us.",
+    };
+
+    res.status(200).json(safeAirport);
+  } catch (error) {
+    console.error("Error fetching airport details:", error);
+    res.status(500).json({ message: "Failed to fetch airport details" });
+  }
+};

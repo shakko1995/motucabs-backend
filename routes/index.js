@@ -17,6 +17,7 @@ import driverRoutes from './driver.routes.js';
 import travelAgentRoutes from './travelAgent.routes.js';
 import internationalPartnerRoutes from './internationalPartner.routes.js';
 import adminPageRoutes from "./adminPage.routes.js";
+import airportRoutes from "./airport.routes.js";
 
 
 const router = express.Router();
@@ -36,6 +37,7 @@ router.use("/airport-packages", airportPackageRoutes);
 router.use("/outstation-roundtrip", outstationRoundTripRoutes);
 router.use("/bookings", bookingRoutes);
 router.use("/pages", adminPageRoutes);
+router.use("/airports", airportRoutes);
 
 
 // Form Sections

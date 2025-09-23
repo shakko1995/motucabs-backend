@@ -1,4 +1,34 @@
-const mongoose = require("mongoose");
+// const mongoose = require("mongoose");
+
+// const citySchema = new mongoose.Schema({
+//   name: {
+//     type: String,
+//     required: true,
+//     unique: true,
+//   },
+//   slug: {
+//     type: String,
+//     required: true,
+//     unique: true, // url ke liye e.g. "agra", "mumbai"
+//   },
+//   touristPlaces: [
+//     {
+//       type: String, // e.g. "Taj Mahal"
+//     },
+//   ],
+//   packages: [
+//     {
+//       title: String,
+//       price: Number,
+//       description: String,
+//     },
+//   ],
+// });
+
+// module.exports = mongoose.model("City", citySchema);
+// export default City;
+
+import mongoose from "mongoose";
 
 const citySchema = new mongoose.Schema({
   name: {
@@ -9,11 +39,11 @@ const citySchema = new mongoose.Schema({
   slug: {
     type: String,
     required: true,
-    unique: true, // url ke liye e.g. "agra", "mumbai"
+    unique: true, // URL-friendly, e.g., "agra", "mumbai"
   },
   touristPlaces: [
     {
-      type: String, // e.g. "Taj Mahal"
+      type: String, // e.g., "Taj Mahal"
     },
   ],
   packages: [
@@ -25,4 +55,7 @@ const citySchema = new mongoose.Schema({
   ],
 });
 
-module.exports = mongoose.model("City", citySchema);
+const City = mongoose.model("City", citySchema);
+
+export default City; // ✅ ES Module export
+
