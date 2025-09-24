@@ -18,6 +18,8 @@ import travelAgentRoutes from './travelAgent.routes.js';
 import internationalPartnerRoutes from './internationalPartner.routes.js';
 import adminPageRoutes from "./adminPage.routes.js";
 import airportRoutes from "./airport.routes.js";
+import carRentalRoutes from "./carRentalRoutes.js";
+
 
 
 const router = express.Router();
@@ -26,7 +28,7 @@ router.use("/auth", authRoutes);
 
 router.use("/reviews", reviewRoutes);
 router.use("/admin", adminRoutes);
-router.use("/api/rides", rideRoutes);
+router.use("/rides", rideRoutes);
 router.use("/locations", locationRoutes);
 router.use("/videos", videoRoutes);
 router.use("/cities", cityRoutes);
@@ -36,9 +38,9 @@ router.use("/outstation-packages", outstationPackageRoutes);
 router.use("/airport-packages", airportPackageRoutes);
 router.use("/outstation-roundtrip", outstationRoundTripRoutes);
 router.use("/bookings", bookingRoutes);
-router.use("/pages", adminPageRoutes);
+router.use("/pages", adminPageRoutes); // Admin Page Routes for custom page Design
 router.use("/airports", airportRoutes);
-
+router.use("/car-rentals", carRentalRoutes);
 
 // Form Sections
 router.use("/business", businessRoutes);
