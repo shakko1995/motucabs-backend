@@ -29,7 +29,7 @@ const carRentalSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     slug: { type: String, required: true, unique: true },
-    description: { type: String },
+    description: { type: [String], default: [] },
     atAGlance: { type: String }, // For the "Delhi at a Glance" section
 
     packages: { type: [packageSchema], default: [] },

@@ -19,6 +19,8 @@ import internationalPartnerRoutes from './internationalPartner.routes.js';
 import adminPageRoutes from "./adminPage.routes.js";
 import airportRoutes from "./airport.routes.js";
 import carRentalRoutes from "./carRentalRoutes.js";
+import outstationRoutes from "./outstationRoutes.js";
+import popularRouteRoutes from "./popularRoute.routes.js";
 
 
 
@@ -41,6 +43,8 @@ router.use("/bookings", bookingRoutes);
 router.use("/pages", adminPageRoutes); // Admin Page Routes for custom page Design
 router.use("/airports", airportRoutes);
 router.use("/car-rentals", carRentalRoutes);
+router.use("/outstations", outstationRoutes);
+router.use("/book-taxi", popularRouteRoutes);
 
 // Form Sections
 router.use("/business", businessRoutes);
