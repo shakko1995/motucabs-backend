@@ -1,7 +1,8 @@
 // Shubham
 
 import dotenv from "dotenv";
-
+import fs from "fs";
+import path from "path";
 
 import express from "express";
 import cors from "cors";
@@ -9,6 +10,11 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import routes from "./routes/index.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
+
+// Create uploads/sections folder if missing
+const sectionsUploadDir = path.join(process.cwd(), "uploads", "sections");
+if (!fs.existsSync(sectionsUploadDir)) fs.mkdirSync(sectionsUploadDir, { recursive: true });
+
 
 dotenv.config();
 const app = express();

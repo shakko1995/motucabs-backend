@@ -97,6 +97,8 @@
 
 
 import Airport from "../models/airport.model.js";
+import cloudinary from "../config/cloudinary.js"; // make sure you have cloudinary config
+import fs from "fs";
 
 // ✅ Get all airports (list view)
 export const getAirports = async (req, res) => {
@@ -119,30 +121,24 @@ export const getAirportBySlug = async (req, res) => {
       return res.status(404).json({ message: "Airport not found" });
     }
 
-    // Default values agar kuch missing ho
     const safeAirport = {
       _id: airport._id,
       name: airport.name,
       code: airport.code,
       slug: airport.slug,
-      description:
-        airport.description ||
-        "Detailed description not available for this airport.",
+      description: airport.description || "Detailed description not available for this airport.",
       transfers: airport.transfers || [],
-      whyBook:
-        airport.whyBook?.length > 0
-          ? airport.whyBook
-          : [
-              "Excellent reputation",
-              "No credit card fees",
-              "Tolls included",
-              "Free cancellation",
-              "Professional drivers",
-              "Hassle-free booking",
-            ],
-      extraInfo:
-        airport.extraInfo ||
-        "Our drivers track your flight and will wait at the airport. Please share your flight details with us.",
+      sections: airport.sections || [],
+      faqs: airport.faqs || [],
+      whyBook: airport.whyBook?.length > 0 ? airport.whyBook : [
+        "Excellent reputation",
+        "No credit card fees",
+        "Tolls included",
+        "Free cancellation",
+        "Professional drivers",
+        "Hassle-free booking",
+      ],
+      extraInfo: airport.extraInfo || "Our drivers track your flight and will wait at the airport. Please share your flight details with us.",
     };
 
     res.status(200).json(safeAirport);
@@ -152,10 +148,29 @@ export const getAirportBySlug = async (req, res) => {
   }
 };
 
-// ✅ Create airport
+// ✅ Create airport with section images
 export const createAirport = async (req, res) => {
   try {
-    const airport = new Airport(req.body);
+    const { sections, ...rest } = req.body;
+    const parsedSections = sections ? JSON.parse(sections) : [];
+
+    // Handle section images
+    for (let i = 0; i < parsedSections.length; i++) {
+      if (req.files && req.files[`sectionImage_${i}`]) {
+        const file = req.files[`sectionImage_${i}`][0];
+        const result = await cloudinary.uploader.upload(file.path, {
+          folder: "airports/sections",
+        });
+        parsedSections[i].image = result.secure_url;
+        fs.unlinkSync(file.path); // remove temp file
+      }
+    }
+
+    const airport = new Airport({
+      ...rest,
+      sections: parsedSections,
+    });
+
     await airport.save();
     res.status(201).json(airport);
   } catch (error) {
@@ -164,14 +179,30 @@ export const createAirport = async (req, res) => {
   }
 };
 
-// ✅ Update airport by ID
+// ✅ Update airport by ID with section images
 export const updateAirport = async (req, res) => {
   try {
     const { id } = req.params;
-    const updated = await Airport.findByIdAndUpdate(id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const { sections, ...rest } = req.body;
+    let parsedSections = sections ? JSON.parse(sections) : [];
+
+    // Handle section images
+    for (let i = 0; i < parsedSections.length; i++) {
+      if (req.files && req.files[`sectionImage_${i}`]) {
+        const file = req.files[`sectionImage_${i}`][0];
+        const result = await cloudinary.uploader.upload(file.path, {
+          folder: "airports/sections",
+        });
+        parsedSections[i].image = result.secure_url;
+        fs.unlinkSync(file.path); // remove temp file
+      }
+    }
+
+    const updated = await Airport.findByIdAndUpdate(
+      id,
+      { ...rest, sections: parsedSections },
+      { new: true, runValidators: true }
+    );
 
     if (!updated) {
       return res.status(404).json({ message: "Airport not found" });
