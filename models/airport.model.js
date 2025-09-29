@@ -31,7 +31,7 @@ const transferSchema = new mongoose.Schema(
 // ✅ Updated Airport Schema (No banner)
 const airportSchema = new mongoose.Schema({
   name: { type: String, required: true },          // e.g. "Amritsar Airport"
-  code: { type: String, required: true },          // e.g. "ATQ"
+  code: { type: String,  },          // e.g. "ATQ"
   slug: { type: String, required: true, unique: true },
 
   description: { type: String, required: true },
