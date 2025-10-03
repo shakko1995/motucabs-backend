@@ -16,35 +16,44 @@ export const getOutstationPackages = async (req, res) => {
   try {
     const { car, state, fuelType, pickupDate, dropDate, seater, ac } = req.query;
 
+    // console.log('📥 Query Params:', { car, state, fuelType, pickupDate, dropDate });
+
     let noOfDays = null;
     if (pickupDate && dropDate) {
       const start = new Date(pickupDate);
       const end = new Date(dropDate);
-
       if (isNaN(start) || isNaN(end)) {
         return res.status(400).json({ success: false, message: "Invalid dates" });
       }
-
       const diffTime = Math.abs(end - start);
       noOfDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
     }
 
+    // console.log('📅 Calculated Days:', noOfDays);
+
     const filter = {};
+    
+    // FIXED: Proper regex creation
+    if (state) {
+      const trimmedState = state.trim();
+      filter.state = new RegExp(`^${trimmedState}$`, 'i');
+    }
+    
     if (car) filter.car = car;
-    if (state) filter.state = state;
     if (fuelType) filter.fuelType = fuelType;
     if (seater) filter.seater = Number(seater);
-    if (ac !== undefined) filter.ac = ac === "true";
-    if (noOfDays) filter.noOfDays = noOfDays;
+    if (ac === "true") filter.ac = true;
+    if (ac === "false") filter.ac = false;
+    if (noOfDays) filter.noOfDays = { $gte: noOfDays };
+
+    // console.log('🔍 MongoDB Filter:', filter);
 
     const packages = await OutstationRoundTrip.find(filter);
-
-    if (!packages.length) {
-      return res.status(404).json({ success: false, message: "No package found" });
-    }
+    // console.log('✅ Filtered packages:', packages.length);
 
     res.status(200).json({ success: true, data: packages });
   } catch (err) {
+    console.error('❌ Error:', err);
     res.status(500).json({ success: false, message: err.message });
   }
 };

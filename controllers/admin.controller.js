@@ -4,6 +4,7 @@ import User from "../models/user.model.js";
 import {Review }from "../models/Review.js";
 // import Ride from "../models/ride.model.js";
 import { generateToken } from "../utils/jwt.js";
+import Booking from '../models/booking.model.js';
 
 // Admin Register
 export const registerAdmin = async (req, res, next) => {
@@ -78,5 +79,56 @@ export const logoutAdmin = async (req, res, next) => {
     res.status(200).json({ message: "Admin logged out successfully" });
   } catch (err) {
     next(err);
+  }
+};
+
+
+// get All Bookings
+export const getAllBookings = async (req, res) => {
+    try {
+        const bookings = await Booking.find().sort({ createdAt: -1 });
+        res.json({ success: true, bookings });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ success: false, message: 'Failed to fetch all bookings.' });
+    }
+};
+
+// Get single booking by ID (admin)
+export const getBookingByIdAdmin = async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+    if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
+
+    res.json({ success: true, booking });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: 'Failed to fetch booking details.' });
+  }
+};
+
+// Update booking status (admin)
+export const updateBookingStatusAdmin = async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    if (!['Pending', 'Confirmed', 'Cancelled', 'Completed'].includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid status' });
+    }
+
+    const booking = await Booking.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true, runValidators: true } // ensures status enum validation
+    );
+
+    if (!booking) {
+      return res.status(404).json({ success: false, message: 'Booking not found' });
+    }
+
+    res.json({ success: true, message: 'Booking status updated', booking });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: 'Failed to update booking status' });
   }
 };

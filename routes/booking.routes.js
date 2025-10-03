@@ -1,14 +1,17 @@
-import express from "express";
-import { createBooking, getBookings } from "../controllers/booking.controller.js";
-import  authMiddleware  from "../middlewares/auth.middleware.js";
-import { adminAuth } from "../middlewares/adminAuth.js"; // Make sure you have this middleware
-
+// booking.routes.js
+import express from 'express';
+import { createBooking, getMyBookings, updateBookingStatus,getBookingById } from '../controllers/booking.controller.js';
+import authMiddleware from '../middlewares/auth.middleware.js'; 
 const router = express.Router();
 
-// Route for a USER to create a booking
-router.post("/",authMiddleware , createBooking);
+router.post('/', authMiddleware, createBooking);  
+// router.get('/my-bookings/counts', authMiddleware, getBookingCounts);
+router.get('/my-bookings', authMiddleware, getMyBookings);
 
-// Route for an ADMIN to get all bookings
-router.get("/", adminAuth, getBookings);
+  
+router.patch('/:id/status', authMiddleware, updateBookingStatus); 
+router.get('/:id', authMiddleware, getBookingById);
+
+
 
 export default router;

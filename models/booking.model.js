@@ -1,19 +1,23 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const bookingSchema = new mongoose.Schema({
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     tripDetails: { type: Object, required: true },
     packageDetails: { type: Object, required: true },
     travellerDetails: { type: Object, required: true },
     paymentDetails: {
-        totalFare: { type: Number, required: true },
-        advanceAmount: { type: Number, required: true },
+        totalFare: Number,
+        advanceAmount: Number,
+        paymentOption: { type: String, enum: ['advance', 'full'] },
+        amountPaid: Number,
     },
-    status: {
-        type: String,
-        enum: ['Pending', 'Confirmed', 'Cancelled'],
-        default: 'Pending'
-    }
-}, { timestamps: true });
+    // type: { type: String, enum: ["Outstation", "Rental", "Airport", "Multi-City"] },
+    status: { 
+        type: String, 
+        enum: ['Pending', 'Confirmed', 'Cancelled', 'Completed'], 
+        default: 'Pending' 
+    },
+    createdAt: { type: Date, default: Date.now }
+});
 
-export default mongoose.model("Booking", bookingSchema);
+export default mongoose.model('Booking', bookingSchema);
