@@ -21,6 +21,9 @@ import airportRoutes from "./airport.routes.js";
 import carRentalRoutes from "./carRentalRoutes.js";
 import outstationRoutes from "./outstationRoutes.js";
 import popularRouteRoutes from "./popularRoute.routes.js";
+import jobRoutes from './job.routes.js';
+import applicationRoutes from './application.routes.js';
+import newsRoutes from './news.routes.js'; 
 
 
 
@@ -45,6 +48,9 @@ router.use("/airports", airportRoutes);
 router.use("/car-rentals", carRentalRoutes);
 router.use("/outstations", outstationRoutes);
 router.use("/book-taxi", popularRouteRoutes);
+router.use("/jobs", jobRoutes);
+router.use("/applications", applicationRoutes);
+router.use("/news", newsRoutes);
 
 
 // Form Sections

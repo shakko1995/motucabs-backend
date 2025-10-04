@@ -132,3 +132,80 @@ export const updateBookingStatusAdmin = async (req, res) => {
     res.status(500).json({ success: false, message: 'Failed to update booking status' });
   }
 };
+
+// ✅ Create Booking (Admin can create on behalf of any user)
+export const createBookingByAdmin = async (req, res) => {
+  try {
+    console.log("REQ BODY:", req.body); // <--- log incoming data
+
+    const { userId, tripDetails, packageDetails, travellerDetails, paymentDetails, status } =
+      req.body;
+
+    if (!userId || !tripDetails || !packageDetails || !travellerDetails || !paymentDetails) {
+      return res.status(400).json({
+        success: false,
+        message: "Missing required booking details.",
+      });
+    }
+
+    const userExists = await User.findById(userId);
+    if (!userExists)
+      return res.status(404).json({ success: false, message: "User not found." });
+
+    const booking = await Booking.create({
+      userId,
+      tripDetails,
+      packageDetails,
+      travellerDetails,
+      paymentDetails,
+      status: status || "Confirmed",
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Booking created successfully.",
+      booking,
+    });
+  } catch (err) {
+    console.error("CREATE BOOKING ERROR:", err); // <--- log full error
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to create booking." });
+  }
+};
+
+
+// ✅ Update Booking (Admin)
+export const updateBookingAdmin = async (req, res) => {
+  try {
+    const updates = req.body;
+    const booking = await Booking.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!booking)
+      return res.status(404).json({ success: false, message: "Booking not found" });
+
+    res.json({ success: true, message: "Booking updated successfully", booking });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Failed to update booking." });
+  }
+};
+
+// ✅ Delete Booking (Admin)
+export const deleteBookingByAdmin = async (req, res) => {
+  try {
+    const booking = await Booking.findByIdAndDelete(req.params.id);
+
+    if (!booking)
+      return res.status(404).json({ success: false, message: "Booking not found" });
+
+    res.json({ success: true, message: "Booking deleted successfully" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Failed to delete booking." });
+  }
+};
+

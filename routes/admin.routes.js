@@ -7,11 +7,14 @@ import {
   logoutAdmin,
   getAllBookings,
   getBookingByIdAdmin,
-  updateBookingStatusAdmin
+  updateBookingStatusAdmin,
+  createBookingByAdmin,
+  updateBookingAdmin,
+  deleteBookingByAdmin
   
 } from "../controllers/admin.controller.js";
 import { adminAuth } from "../middlewares/adminAuth.js";
-import authMiddleware from '../middlewares/auth.middleware.js';
+
 
 const router = express.Router();
 
@@ -27,6 +30,12 @@ router.get('/bookings',  adminAuth, getAllBookings);
 // Admin can update any booking status
 router.patch('/bookings/:id/status',  adminAuth, updateBookingStatusAdmin);
 router.get('/bookings/:id',  adminAuth, getBookingByIdAdmin);
+//create booking 
+router.post("/bookings", adminAuth, createBookingByAdmin);
+// update booking
+router.put("/bookings/:id", adminAuth, updateBookingAdmin);
+// delete booking
+router.delete("/bookings/:id", adminAuth, deleteBookingByAdmin);
 
 
 export default router;
