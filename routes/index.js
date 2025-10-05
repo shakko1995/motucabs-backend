@@ -24,6 +24,10 @@ import popularRouteRoutes from "./popularRoute.routes.js";
 import jobRoutes from './job.routes.js';
 import applicationRoutes from './application.routes.js';
 import newsRoutes from './news.routes.js'; 
+import blogRoutes from "./blogRoutes.js";
+import faqRoutes from "./faqRoutes.js";
+import packageRoutes from "./packageRoutes.js";
+
 
 
 
@@ -51,6 +55,9 @@ router.use("/book-taxi", popularRouteRoutes);
 router.use("/jobs", jobRoutes);
 router.use("/applications", applicationRoutes);
 router.use("/news", newsRoutes);
+router.use("/blogs", blogRoutes);
+router.use("/faqs", faqRoutes);
+router.use("/packages", packageRoutes);
 
 
 // Form Sections
