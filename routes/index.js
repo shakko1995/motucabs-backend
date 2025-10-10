@@ -27,6 +27,7 @@ import newsRoutes from './news.routes.js';
 import blogRoutes from "./blogRoutes.js";
 import faqRoutes from "./faqRoutes.js";
 import packageRoutes from "./packageRoutes.js";
+import oneWayRouteRoutes from './oneWayRouteRoutes.js';
 
 
 
@@ -58,6 +59,7 @@ router.use("/news", newsRoutes);
 router.use("/blogs", blogRoutes);
 router.use("/faqs", faqRoutes);
 router.use("/packages", packageRoutes);
+router.use('/one-way-routes', oneWayRouteRoutes);
 
 
 // Form Sections
@@ -65,6 +67,7 @@ router.use("/business", businessRoutes);
 router.use("/drivers", driverRoutes); 
 router.use("/travel-agents", travelAgentRoutes);
 router.use("/international-partners", internationalPartnerRoutes);
+
 
 
 export default router;
