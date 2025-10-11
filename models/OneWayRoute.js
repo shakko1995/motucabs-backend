@@ -47,13 +47,13 @@ const oneWayRouteSchema = new mongoose.Schema({
   duration: { type: String }, // e.g., "5h 30m"
   description: { type: String },
 
-  // Multiple fares for different car types
+ 
   fares: {
     type: [fareSchema],
     default: []
   },
   
-  // A list of frequently asked questions for the route
+
   faqs: {
     type: [faqSchema],
     default: []

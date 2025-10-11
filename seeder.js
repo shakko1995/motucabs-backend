@@ -9,7 +9,7 @@ connectDB();
 
 
 const routes = [
-  // FROM Ahmedabad
+  
   { fromCity: 'Ahmedabad', toCity: 'Sanand' }, { fromCity: 'Ahmedabad', toCity: 'Kalol' },
   { fromCity: 'Ahmedabad', toCity: 'Kheda' }, { fromCity: 'Ahmedabad', toCity: 'Gandhinagar' },
   { fromCity: 'Ahmedabad', toCity: 'Pansar' }, { fromCity: 'Ahmedabad', toCity: 'Bopal' },
@@ -78,11 +78,12 @@ const routes = [
 
   // TO Ahmedabad
   { fromCity: 'Sanand', toCity: 'Ahmedabad' }, { fromCity: 'Kalol', toCity: 'Ahmedabad' },
+  { fromCity: 'Sanand', toCity: 'Kolkatta' },
   { fromCity: 'Kheda', toCity: 'Ahmedabad' }, { fromCity: 'Gandhinagar', toCity: 'Ahmedabad' },
   { fromCity: 'Pansar', toCity: 'Ahmedabad' }, { fromCity: 'Bopal', toCity: 'Ahmedabad' },
   { fromCity: 'Bavla', toCity: 'Ahmedabad' }, { fromCity: 'Chharodi', toCity: 'Ahmedabad' },
   { fromCity: 'Nadiad', toCity: 'Ahmedabad' }, { fromCity: 'Anand', toCity: 'Ahmedabad' },
-  // ... and so on for all other routes
+ 
 ];
 
 // Automatically generate slugs for the data

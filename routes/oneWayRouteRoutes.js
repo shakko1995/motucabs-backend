@@ -1,39 +1,40 @@
 import express from 'express';
 import upload from '../middlewares/multerMiddleware.js'; 
-import { adminAuth } from '../middlewares/adminAuth.js';  
+import { adminAuth } from '../middlewares/adminAuth.js';  
 import {
   getAllOneWayRoutes,
   getOneWayRouteBySlug,
   createOneWayRoute,
   updateOneWayRoute,
   deleteOneWayRoute,
-  getGroupedOneWayRoutes // For the public accordion view
+  getGroupedOneWayRoutes,
+  uploadRoutesFromSheet // <-- Import the new controller function
 } from '../controllers/oneWayRouteController.js';
 
 const router = express.Router();
 
-
-
-// This route gets the data for the accordion view
+// --- PUBLIC ROUTES ---
 router.get('/grouped', getGroupedOneWayRoutes); 
-
-// This route gets the data for a single detailed route page
 router.get('/slug/:slug', getOneWayRouteBySlug);
 
-
-
-
-// GET all routes in a simple list for the admin
+// --- ADMIN ROUTES ---
 router.get('/', adminAuth, getAllOneWayRoutes);
-
-// CREATE a new one-way route (handles image uploads)
-router.post('/', adminAuth, upload.array('sectionImages'), createOneWayRoute);
-
-// UPDATE an existing route (handles image uploads)
-router.put('/:id', adminAuth, upload.array('sectionImages'), updateOneWayRoute);
-
-// DELETE a route
 router.delete('/:id', adminAuth, deleteOneWayRoute);
 
+// CREATE a route manually
+router.post('/', adminAuth, upload.array('sectionImages'), createOneWayRoute);
+
+// UPDATE a route manually
+router.put('/:id', adminAuth, upload.array('sectionImages'), updateOneWayRoute);
+
+// --- NEW ROUTE FOR EXCEL UPLOAD ---
+// This route will handle the bulk upload from an Excel file.
+// It uses `upload.single('routesFile')` to accept one file with the name 'routesFile'.
+router.post(
+  '/upload-sheet', 
+  adminAuth, 
+  upload.single('routesFile'), 
+  uploadRoutesFromSheet
+);
 
 export default router;

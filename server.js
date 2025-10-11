@@ -16,7 +16,7 @@ import errorMiddleware from "./middlewares/error.middleware.js";
 
 
 // Create necessary upload directories if they don't exist
-const uploadsDir = path.join(process.cwd(), "uploads");// exist earlier
+const uploadsDir = path.join(process.cwd(), "uploads");   // exist earlier
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir);
 
 const resumesUploadDir = path.join(uploadsDir, "resumes");

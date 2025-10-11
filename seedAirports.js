@@ -4,7 +4,7 @@ import Airport from "./models/airport.model.js";
 import connectDB from "./config/db.js";
 
 const airports = [
-  { name: "Delhi Airport", slug: "delhi-airport", city: "Delhi", state: "Delhi" },
+  
   { name: "Jaipur Airport", slug: "jaipur-airport", city: "Jaipur", state: "Rajasthan" },
   { name: "Chandigarh Airport", slug: "chandigarh-airport", city: "Chandigarh", state: "Chandigarh" },
   { name: "Agra Airport", slug: "agra-airport", city: "Agra", state: "Uttar Pradesh" },

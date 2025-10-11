@@ -360,8 +360,17 @@ const routes = [
     { from: "Kovalam", to: "Kanyakumari" },
     { from: "Alappuzha", to: "Ernakulam" },
 ];
-const generateSlug = (from, to) =>
-  slugify(`${from}-${to}`, { lower: true, strict: true });
+const generateSlug = (from, to) => {
+  // Normalize spaces and remove unwanted characters
+  const clean = (str) =>
+    str
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, "") // remove special chars
+      .replace(/\s+/g, "-");       // replace spaces with -
+
+  return `${clean(from)}-to-${clean(to)}`;
+};
 
 const seedRoutes = async () => {
   try {

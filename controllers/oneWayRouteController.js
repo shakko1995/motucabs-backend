@@ -1,13 +1,68 @@
 import OneWayRoute from "../models/OneWayRoute.js";
 import slugify from "slugify";
-import { v2 as cloudinary } from 'cloudinary';
+import xlsx from 'xlsx'; // Import the xlsx library
 
 // Helper function to generate a slug
 const generateSlug = (from, to) => {
   return slugify(`${from}-to-${to}`, { lower: true, strict: true });
 };
 
-// --- Get All One-Way Routes ---
+// --- NEW FUNCTION TO HANDLE EXCEL UPLOAD ---
+export const uploadRoutesFromSheet = async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: "No Excel file uploaded." });
+  }
+
+  try {
+    // 1. Read the uploaded file buffer
+    const workbook = xlsx.read(req.file.buffer, { type: 'buffer' });
+    const sheetName = workbook.SheetNames[0];
+    const jsonData = xlsx.utils.sheet_to_json(workbook.Sheets[sheetName]);
+
+    if (jsonData.length === 0) {
+      return res.status(400).json({ message: "Excel sheet is empty or invalid." });
+    }
+
+    // 2. Prepare the data for the database
+    const routesToSeed = jsonData.map(row => {
+      // Check for required columns
+      if (!row.fromCity || !row.toCity) {
+        return null; // Skip invalid rows
+      }
+      return {
+        fromCity: String(row.fromCity).trim(),
+        toCity: String(row.toCity).trim(),
+        slug: generateSlug(String(row.fromCity).trim(), String(row.toCity).trim()),
+        // You can add default values for other fields if needed
+        distance: row.distance || 0,
+        duration: row.duration || 'N/A',
+        description: row.description || '',
+        fares: [],
+        faqs: [],
+        sections: [],
+      };
+    }).filter(Boolean); // Filter out any null (invalid) rows
+
+    // 3. Delete all existing routes and insert the new ones
+    await OneWayRoute.deleteMany({});
+    await OneWayRoute.insertMany(routesToSeed);
+
+    res.status(201).json({
+      message: `${routesToSeed.length} routes have been successfully imported.`,
+    });
+
+  } catch (error) {
+    // Handle potential duplicate slug errors
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "Upload failed due to duplicate routes in the Excel file.", error: error.message });
+    }
+    res.status(500).json({ message: "Failed to process the Excel file.", error: error.message });
+  }
+};
+
+
+// --- Your existing functions remain the same ---
+
 export const getAllOneWayRoutes = async (req, res) => {
   try {
     const routes = await OneWayRoute.find().sort({ fromCity: 1, toCity: 1 });
@@ -17,7 +72,6 @@ export const getAllOneWayRoutes = async (req, res) => {
   }
 };
 
-// --- Get Single One-Way Route by Slug ---
 export const getOneWayRouteBySlug = async (req, res) => {
   try {
     const route = await OneWayRoute.findOne({ slug: req.params.slug });
@@ -28,7 +82,6 @@ export const getOneWayRouteBySlug = async (req, res) => {
   }
 };
 
-// --- Create One-Way Route ---
 export const createOneWayRoute = async (req, res) => {
   try {
     const { fromCity, toCity, distance, duration, description, fares, faqs, sections } = req.body;
@@ -61,7 +114,6 @@ export const createOneWayRoute = async (req, res) => {
   }
 };
 
-// --- Update One-Way Route ---
 export const updateOneWayRoute = async (req, res) => {
   try {
     const { fromCity, toCity, distance, duration, description, fares, faqs, sections } = req.body;
@@ -81,7 +133,6 @@ export const updateOneWayRoute = async (req, res) => {
       updateData.slug = generateSlug(fromCity, toCity);
     }
     
-    // This removes any keys that are undefined so you don't overwrite existing data with nothing
     Object.keys(updateData).forEach(key => updateData[key] === undefined && delete updateData[key]);
 
     const updatedRoute = await OneWayRoute.findByIdAndUpdate(
@@ -98,7 +149,6 @@ export const updateOneWayRoute = async (req, res) => {
   }
 };
 
-// --- Delete One-Way Route ---
 export const deleteOneWayRoute = async (req, res) => {
   try {
     const deletedRoute = await OneWayRoute.findByIdAndDelete(req.params.id);
@@ -109,32 +159,23 @@ export const deleteOneWayRoute = async (req, res) => {
   }
 };
 
-
-/**
- * @desc    Get all one-way routes, grouped by the starting city
- * @route   GET /api/one-way-routes/grouped
- * @access  Public
- */
 export const getGroupedOneWayRoutes = async (req, res, next) => {
   try {
     const groupedRoutes = await OneWayRoute.aggregate([
-      // Stage 1: Group all documents by the 'fromCity' field
       {
         $group: {
-          _id: '$fromCity', // The field to group by (e.g., "Agra")
+          _id: '$fromCity', 
           routes: { 
-            // Create a 'routes' array for each group
             $push: { 
-              // Add an object with these fields for each route in the group
+              // --- THIS IS THE UPDATE ---
               toCity: '$toCity',
-              price: '$price',
+              slug: '$slug' // Add the slug here
             } 
           }
         }
       },
-      // Stage 2: Sort the final groups alphabetically by city name
       {
-        $sort: { _id: 1 } // 1 for ascending order
+        $sort: { _id: 1 } 
       }
     ]);
     

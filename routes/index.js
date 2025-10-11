@@ -49,7 +49,7 @@ router.use("/airport-packages", airportPackageRoutes);
 router.use("/outstation-roundtrip", outstationRoundTripRoutes);
 router.use("/bookings", bookingRoutes);
 router.use("/pages", adminPageRoutes); // Admin Page Routes for custom page Design
-router.use("/airports", airportRoutes);
+router.use("/airport-transfer", airportRoutes);
 router.use("/car-rentals", carRentalRoutes);
 router.use("/outstations", outstationRoutes);
 router.use("/book-taxi", popularRouteRoutes);

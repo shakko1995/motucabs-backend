@@ -4,7 +4,7 @@ import Outstation from "./models/outstationModel.js";
 import connectDB from "./config/db.js";
 
 
-// ✅ Sirf name aur slug
+
 
 const cities = [
     { name: "Delhi", slug: "delhi" },
