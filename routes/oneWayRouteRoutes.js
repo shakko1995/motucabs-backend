@@ -15,7 +15,7 @@ const router = express.Router();
 
 // --- PUBLIC ROUTES ---
 router.get('/grouped', getGroupedOneWayRoutes); 
-router.get('/slug/:slug', getOneWayRouteBySlug);
+router.get('/:slug', getOneWayRouteBySlug);
 
 // --- ADMIN ROUTES ---
 router.get('/', adminAuth, getAllOneWayRoutes);

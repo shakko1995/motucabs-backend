@@ -27,7 +27,7 @@ export const uploadRoutesFromSheet = async (req, res) => {
     const routesToSeed = jsonData.map(row => {
       // Check for required columns
       if (!row.fromCity || !row.toCity) {
-        return null; // Skip invalid rows
+        return null; 
       }
       return {
         fromCity: String(row.fromCity).trim(),

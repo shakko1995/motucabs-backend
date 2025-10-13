@@ -28,6 +28,13 @@ import blogRoutes from "./blogRoutes.js";
 import faqRoutes from "./faqRoutes.js";
 import packageRoutes from "./packageRoutes.js";
 import oneWayRouteRoutes from './oneWayRouteRoutes.js';
+import vendorPartnerRoutes from "./vendorPartnerRoutes.js";
+import driverPartnerRoutes from "./driverPartnerRoutes.js";
+import carAttachmentRoutes from "./carAttachmentRoutes.js";
+import tempoTravellerRoutes from "./tempoTravellerRoutes.js";
+import TempoTraveller from "./tempooTravellerRouteRoutes.js";
+import heroRoute from "./heroRoutes.js";
+
 
 
 
@@ -60,6 +67,14 @@ router.use("/blogs", blogRoutes);
 router.use("/faqs", faqRoutes);
 router.use("/packages", packageRoutes);
 router.use('/one-way-routes', oneWayRouteRoutes);
+router.use('/vendor-partner', vendorPartnerRoutes);
+router.use('/driver-partner', driverPartnerRoutes);
+router.use('/car-attachment', carAttachmentRoutes);
+router.use('/tempo-traveller', tempoTravellerRoutes);
+router.use('/tempo-travellers', TempoTraveller);
+router.use('/hero', heroRoute);
+
+
 
 
 // Form Sections
