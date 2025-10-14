@@ -34,6 +34,8 @@ import carAttachmentRoutes from "./carAttachmentRoutes.js";
 import tempoTravellerRoutes from "./tempoTravellerRoutes.js";
 import TempoTraveller from "./tempooTravellerRouteRoutes.js";
 import heroRoute from "./heroRoutes.js";
+import destinationRoutes from "./destinationRoutes.js";
+
 
 
 
@@ -72,6 +74,8 @@ router.use('/driver-partner', driverPartnerRoutes);
 router.use('/car-attachment', carAttachmentRoutes);
 router.use('/tempo-traveller', tempoTravellerRoutes);
 router.use('/tempo-travellers', TempoTraveller);
+router.use('/destinations', destinationRoutes);
+
 router.use('/hero', heroRoute);
 
 
