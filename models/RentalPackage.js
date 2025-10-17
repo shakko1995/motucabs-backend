@@ -28,7 +28,7 @@ const rentalPackageSchema = new mongoose.Schema(
         },
         vehicleType: {
             type: String,
-            enum: ["Mini", "Sedan", "SUV"],
+            enum: ["Mini", "Sedan","Traveller / Minivan","SUV+", "SUV"],
             required: true,
         },
         advanceAmount: {

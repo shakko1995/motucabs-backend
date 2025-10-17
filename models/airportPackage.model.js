@@ -23,7 +23,7 @@ const airportPackageSchema = new mongoose.Schema({
   }, // 4 or 6
   vehicleType: {
     type: String,
-    enum: ["Mini", "Sedan", "SUV"],
+    enum: ["Mini", "Sedan","Traveller / Minivan","SUV+","SUV"],
     required: true
   },
   advanceAmount: {

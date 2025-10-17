@@ -10,6 +10,7 @@ import connectDB from "./config/db.js";
 import routes from "./routes/index.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
 
+
 // Create uploads/sections folder if missing
 // const sectionsUploadDir = path.join(process.cwd(), "uploads", "sections");
 // if (!fs.existsSync(sectionsUploadDir)) fs.mkdirSync(sectionsUploadDir, { recursive: true });
@@ -35,6 +36,7 @@ app.use('/uploads', express.static('uploads'));
 
 app.use(express.json());
 app.use("/api", routes);
+
 app.use(errorMiddleware);
 
 connectDB();

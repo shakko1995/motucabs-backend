@@ -13,12 +13,15 @@ const searchHistorySchema = new mongoose.Schema(
         },
         type: {
             type: String,
-            enum: ["pickup", "drop"],
+           enum: [
+                "pickup", "drop", "rental", "One way", "Round trip", 
+                "Multi city", "Pick-up from", "Drop-off"
+            ],
             required: true
         },
         tab: {
             type: String,
-            enum: ["Airport Rides", "Outstation", "Day Trips"],
+            enum: ["Airport Rides", "Outstation", "Rentals"],
             required: true
         },
         resultsCount: {

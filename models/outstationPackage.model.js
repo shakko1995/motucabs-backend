@@ -10,7 +10,7 @@ const outstationPackageSchema = new mongoose.Schema({
     },
     vehicleType: {
         type: String,
-        enum: ["Mini", "Sedan", "SUV", "SUV+"],
+        enum: ["Mini", "Sedan", "SUV","Traveller / Minivan", "SUV+"],
         required: true
     },
     ac: { // true = AC, false = Non-AC

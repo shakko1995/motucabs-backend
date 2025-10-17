@@ -41,12 +41,14 @@ import destinationRoutes from "./destinationRoutes.js";
 
 
 
+
 const router = express.Router();
 
 router.use("/auth", authRoutes);
 
 router.use("/reviews", reviewRoutes);
 router.use("/admin", adminRoutes);
+
 router.use("/rides", rideRoutes);
 router.use("/locations", locationRoutes);
 router.use("/videos", videoRoutes);

@@ -4,7 +4,7 @@ const outstationRoundTripSchema = new mongoose.Schema(
   {
     car: {
       type: String,
-      enum: ["Mini", "Sedan", "SUV", "SUV+"],
+      enum: ["Mini", "Sedan", "SUV","Traveller / Minivan", "SUV+"],
       required: true,
     },
     state: {
